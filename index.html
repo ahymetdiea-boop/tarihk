@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Қазақстан тарихы | Qazaq History</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      background: #faf7f0;
+      color: #1e2b2f;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* header */
+    .header {
+      background: linear-gradient(145deg, #1e3c3f 0%, #2a4f53 100%);
+      color: #f0efe7;
+      padding: 2.2rem 0 1.8rem;
+      border-bottom: 6px solid #c9a87c;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .header h1 {
+      font-size: 3rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header h1 small {
+      font-size: 1.2rem;
+      font-weight: 300;
+      opacity: 0.8;
+      margin-left: 8px;
+      letter-spacing: 2px;
+    }
+
+    .header .subtitle {
+      font-size: 1.1rem;
+      margin-top: 8px;
+      opacity: 0.9;
+      border-left: 4px solid #c9a87c;
+      padding-left: 18px;
+      font-style: italic;
+    }
+
+    /* nav */
+    .nav {
+      background: #e9e1d4;
+      padding: 0.9rem 0;
+      border-bottom: 2px solid #b8a68b;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(4px);
+      background: rgba(233, 225, 212, 0.92);
+    }
+
+    .nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1e3c3f;
+      font-size: 1.05rem;
+      padding: 0.3rem 0.2rem;
+      border-bottom: 3px solid transparent;
+      transition: 0.2s ease;
+      letter-spacing: 0.5px;
+    }
+
+    .nav a:hover {
+      border-bottom-color: #9f7e54;
+      color: #0f2629;
+      transform: translateY(-1px);
+    }
+
+    /* hero */
+    .hero {
+      background: #e3d9ca;
+      padding: 2.8rem 0;
+      margin: 1.8rem 0 2.5rem;
+      border-radius: 36px 8px 36px 8px;
+      background-image: radial-gradient(circle at 10% 20%, rgba(201, 168, 124, 0.15) 0%, transparent 50%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 2.6rem;
+      font-weight: 500;
+      color: #1e3c3f;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      max-width: 700px;
+      font-size: 1.2rem;
+      background: rgba(30, 60, 63, 0.04);
+      padding: 0.8rem 1.8rem;
+      border-radius: 60px;
+      backdrop-filter: blur(2px);
+    }
+
+    /* cards */
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 500;
+      color: #1e3c3f;
+      border-left: 10px solid #c9a87c;
+      padding-left: 20px;
+      margin: 2.8rem 0 1.8rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 28px 8px 28px 8px;
+      padding: 1.6rem 1.8rem 2rem;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.08);
+      transition: 0.2s ease-in-out;
+      border: 1px solid #ede7dd;
+    }
+
+    .card:hover {
+      transform: scale(1.01) translateY(-5px);
+      box-shadow: 0 24px 40px -16px rgba(30, 60, 63, 0.25);
+      border-color: #c9a87c;
+    }
+
+    .card h3 {
+      font-size: 1.7rem;
+      font-weight: 500;
+      color: #1e3c3f;
+      border-bottom: 3px dashed #dac9b4;
+      padding-bottom: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 i {
+      font-style: normal;
+      background: #e9e1d4;
+      padding: 0 8px;
+      border-radius: 30px;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: #2f4145;
+      margin-bottom: 0.8rem;
+    }
+
+    .card .highlight {
+      background: #f5efe7;
+      padding: 0.4rem 0.8rem;
+      border-radius: 40px;
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #3d5a5e;
+    }
+
+    /* timeline */
+    .timeline {
+      background: #e9e1d4;
+      padding: 2.4rem 2rem;
+      border-radius: 60px 12px 60px 12px;
+      margin: 2.5rem 0 3rem;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.02);
+    }
+
+    .timeline-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.2rem;
+    }
+
+    .timeline-item {
+      flex: 1 1 150px;
+      background: #fcf9f5;
+      padding: 1rem 1.4rem;
+      border-radius: 60px 8px 60px 8px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      border: 1px solid #dac9b4;
+    }
+
+    .timeline-item strong {
+      display: block;
+      font-size: 1.5rem;
+      color: #1e3c3f;
+      font-weight: 600;
+    }
+
+    .timeline-item span {
+      font-size: 0.95rem;
+      color: #3d5a5e;
+    }
+
+    /* quote */
+    .quote-block {
+      background: #f5efe7;
+      padding: 2rem 2.5rem;
+      border-radius: 120px 12px 120px 12px;
+      margin: 2.8rem 0;
+      border-left: 8px solid #9f7e54;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: #1e3c3f;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.02);
+    }
+
+    .quote-block footer {
+      margin-top: 10px;
+      font-style: normal;
+      font-weight: 500;
+      opacity: 0.7;
+    }
+
+    /* footer */
+    .footer {
+      background: #1e3c3f;
+      color: #d6d2c4;
+      padding: 2.4rem 0 2rem;
+      margin-top: 3.5rem;
+      border-top: 6px solid #c9a87c;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer p {
+      margin: 0.3rem 0;
+    }
+
+    .footer .badge {
+      background: #2f5559;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      color: #e9e1d4;
+    }
+
+    @media (max-width: 680px) {
+      .header h1 {
+        font-size: 2.2rem;
+      }
+      .hero h2 {
+        font-size: 2rem;
+      }
+      .nav ul {
+        gap: 1rem;
+      }
+      .timeline-grid {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- header -->
+  <header class="header">
+    <div class="container">
+      <h1>
+        🇰🇿 Қазақстан тарихы
+        <small>ежелгіден қазірге дейін</small>
+      </h1>
+      <div class="subtitle">
+        Көшпенділер империясы — тәуелсіз мемлекет
+      </div>
+    </div>
+  </header>
+
+  <!-- navigation -->
+  <nav class="nav">
+    <ul>
+      <li><a href="#">Басты</a></li>
+      <li><a href="#daily">Кезеңдер</a></li>
+      <li><a href="#timeline">Хронология</a></li>
+      <li><a href="#quote">Мәдениет</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+
+    <!-- hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <h2>Ұлы даланың шежіресі</h2>
+        <p>🔹 Сақтар · Ғұндар · Түрік қағанаты · Алтын Орда · Қазақ хандығы · Тәуелсіздік</p>
+      </div>
+    </section>
+
+    <!-- cards: негізгі кезеңдер -->
+    <h2 class="section-title" id="daily">📜 Тарихи кезеңдер</h2>
+    <div class="card-grid">
+      <article class="card">
+        <h3>🏹 Сақ дәуірі</h3>
+        <p><span class="highlight">б.з.б. VIII–III ғ.</span></p>
+        <p>Алтын киімді адам, сақтардың құрама мәдениеті, аң стилі, көшпенділердің алғашқы мемлекеттік бірлестіктері.</p>
+      </article>
+      <article class="card">
+        <h3>🐺 Түрік қағанаты</h3>
+        <p><span class="highlight">VI–VIII ғ.</span></p>
+        <p>Орхон-Енисей жазбалары, биік мәдениет, ұлы даладағы алғашқы империялардың бірі.</p>
+      </article>
+      <article class="card">
+        <h3>⚔️ Алтын Орда</h3>
+        <p><span class="highlight">XIII–XV ғ.</span></p>
+        <p>Шыңғыс хан империясы, Дешті Қыпшақ, қала мәдениеті, исламның таралуы.</p>
+      </article>
+      <article class="card">
+        <h3>🦅 Қазақ хандығы</h3>
+        <p><span class="highlight">XV–XIX ғ.</span></p>
+        <p>Керей мен Жәнібек, жеті жарғы, хандық дәстүр, Ресей империясына қарсы күрес.</p>
+      </article>
+      <article class="card">
+        <h3>🌟 Тәуелсіз Қазақстан</h3>
+        <p><span class="highlight">1991 – қазіргі уақыт</span></p>
+        <p>Астана – жаңа астана, қазіргі заманғы мемлекет, ұлттық кодын жаңғырту.</p>
+      </article>
+    </div>
+
+    <!-- timeline -->
+    <section id="timeline" class="timeline">
+      <h2 style="font-weight: 400; font-size: 1.9rem; margin-bottom: 1.4rem; color: #1e3c3f;">⏳ Маңызды даталар</h2>
+      <div class="timeline-grid">
+        <div class="timeline-item"><strong>б.з.б. 600</strong><span> Сақтардың гүлденуі</span></div>
+        <div class="timeline-item"><strong>552 ж.</strong><span> Түрік қағанаты құрылды</span></div>
+        <div class="timeline-item"><strong>1243 ж.</strong><span> Алтын Орда билігі</span></div>
+        <div class="timeline-item"><strong>1465 ж.</strong><span> Қазақ хандығының негізі</span></div>
+        <div class="timeline-item"><strong>1991 ж.</strong><span> Тәуелсіздік жарияланды</span></div>
+      </div>
+    </section>
+
+    <!-- quote block -->
+    <section id="quote" class="quote-block">
+      <blockquote>
+        “Қазақ — ер есімі, қазақ — халық есімі. Даланың алып рухы — мыңжылдықтар бойы сақталған”
+      </blockquote>
+      <footer>— халық даналығы</footer>
+    </section>
+
+    <!-- қосымша мәдениет бөлімі -->
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; background: #f5efe7; padding: 1.8rem 2rem; border-radius: 50px 8px 50px 8px; margin: 1.8rem 0 1rem;">
+      <div style="flex: 2; min-width: 220px;">
+        <h3 style="font-weight: 500; color: #1e3c3f; margin-bottom: 0.2rem;">🏕️ Киіз үй — көшпенділер мәдениеті</h3>
+        <p style="color: #2f4145;">Киіз үй – Қазақстанның басты символы. Ол көшпенділердің өмір салтын, табиғатпен үндестігін бейнелейді.</p>
+      </div>
+      <div style="flex: 1; min-width: 140px; background: #e3d9ca; border-radius: 40px; padding: 0.4rem 1.2rem; display: flex; align-items: center; justify-content: center; font-weight: 500; color: #1e3c3f;">
+        ⭐ Ұлы дала мұрасы
+      </div>
+    </div>
+
+  </main>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <p style="font-size: 1.15rem; font-weight: 300;">Қазақстан тарихы</p>
+        <p style="font-size: 0.9rem; opacity: 0.7;">Баршаға ашық энциклопедиялық ресурс</p>
+      </div>
+      <div class="badge">
+        🇰🇿 2026 · Ақпараттық сайт
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
